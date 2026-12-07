@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SithasoWebCharts</title>
+  <link href="styles/daisyui.css" rel="stylesheet" type="text/css" />
+  <link href="styles/prism-tomorrow.min.css" rel="stylesheet" type="text/css" />
+  <script src="scripts/tailwind-browser.js"></script>
+  <script src="scripts/chart.umd.js"></script>
+  <script src="scripts/chartjs-plugin-zoom.min.js"></script>
+  <script src="scripts/chartjs-plugin-annotation.min.js"></script>
+  <script src="scripts/chartjs-plugin-datalabels.min.js"></script>
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body class="min-h-screen bg-base-200 text-base-content">
+  <section id="landingView">
+    <div class="navbar bg-base-100 shadow-sm sticky top-0 z-20 px-4">
+      <div class="flex-1 flex items-center gap-3">
+        <span class="text-lg font-bold">SithasoWebCharts</span>
+        <span class="badge badge-primary badge-sm">Web Component</span>
+      </div>
+      <div class="flex-none flex items-center gap-2">
+        <a id="viewExamplesNav" href="#/examples" class="btn btn-sm btn-primary">View Examples</a>
+      </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
+      <div class="card bg-base-100 shadow-sm border border-base-300">
+        <div class="card-body p-6 space-y-4">
+          <div class="space-y-2">
+            <h1 class="text-2xl sm:text-3xl font-bold">SithasoWebCharts</h1>
+            <p class="text-sm opacity-80">
+              Drop-in <code class="font-mono text-xs bg-base-200 px-1.5 py-0.5 rounded">&lt;sithaso-web-chart&gt;</code> web component powered by Chart.js 4.6.3. Include via classic <code class="font-mono text-xs bg-base-200 px-1.5 py-0.5 rounded">&lt;script&gt;</code> tags with no build step or ES modules required.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="viewExamplesBtn" href="#/examples" class="btn btn-primary">View Examples (133)</a>
+            <a href="#/1" class="btn btn-outline">Open Example #1</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="space-y-3">
+        <div class="px-1">
+          <h2 class="text-lg font-bold">Getting Started</h2>
+          <p class="text-xs opacity-70">Add the scripts, declare <span class="font-mono">&lt;sithaso-web-chart&gt;</span>, and configure your chart in JavaScript.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div class="w-full min-w-0 space-y-2">
+            <div class="flex items-center justify-between px-1 text-xs opacity-75">
+              <span class="font-mono font-semibold">HTML + JavaScript</span>
+              <button id="copyStarter" type="button" class="btn btn-xs btn-ghost">Copy</button>
+            </div>
+            <div id="gettingStartedCode" class="mockup-code w-full overflow-x-auto text-xs"></div>
+          </div>
+          <div class="w-full space-y-2">
+            <div class="flex items-center justify-between px-1 text-xs opacity-75">
+              <span class="font-mono font-semibold">Outcome</span>
+              <span class="text-xs opacity-60">688 × 420</span>
+            </div>
+            <div class="card bg-base-100 shadow-sm border border-base-300">
+              <div class="card-body p-4 flex items-center justify-center">
+                <sithaso-web-chart id="starterChart" width="688" height="420"></sithaso-web-chart>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <section id="galleryView" class="hidden">
+    <div class="navbar bg-base-100 shadow-sm sticky top-0 z-20 px-4">
+      <div class="flex-1 flex items-center gap-3">
+        <a href="#/" class="btn btn-sm">Home</a>
+        <span class="text-lg font-bold">SithasoWebCharts Examples</span>
+        <span id="totalBadge" class="badge badge-primary badge-sm">133 examples</span>
+      </div>
+      <div class="flex-none flex items-center gap-2">
+        <a href="#/1" class="btn btn-sm btn-primary">Open #1</a>
+      </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto p-4 space-y-4">
+      <div class="card bg-base-100 shadow-sm border border-base-300">
+        <div class="card-body p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+          <label class="input input-bordered input-sm flex items-center gap-2 flex-1">
+            <input id="search" type="search" class="grow" placeholder="Search 133 chart examples &amp; challenges (number, title, source, note)..." />
+          </label>
+          <div class="join" id="filterGroup">
+            <button type="button" class="btn btn-sm join-item btn-active" data-filter="all">All (133)</button>
+            <button type="button" class="btn btn-sm join-item" data-filter="examples">Examples (127)</button>
+            <button type="button" class="btn btn-sm join-item" data-filter="challenges">Challenges (6)</button>
+          </div>
+          <div id="countLabel" class="text-xs opacity-70 whitespace-nowrap"></div>
+        </div>
+      </div>
+
+      <div id="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </main>
+  </section>
+
+  <section id="viewerView" class="hidden">
+    <div class="navbar bg-base-100 shadow gap-2">
+      <div class="flex-1 flex items-center gap-2">
+        <a href="#/" class="btn btn-sm">Home</a>
+        <a id="backToGallery" href="#/examples" class="btn btn-sm">Examples</a>
+        <button id="prev" type="button" class="btn btn-sm">&#8249; Prev</button>
+        <span id="index" class="px-2 text-sm opacity-60"></span>
+        <select id="picker" class="select select-bordered select-sm max-w-xs"></select>
+        <span id="title" class="px-2 font-bold hidden sm:inline flex-1"></span>
+        <button id="next" type="button" class="btn btn-sm">Next &#8250;</button>
+      </div>
+      <div class="flex-none">
+        <button id="download" type="button" class="btn btn-sm btn-primary">Download PNG</button>
+      </div>
+    </div>
+    <div id="note" class="px-4 py-2 text-xs bg-base-200 whitespace-pre-wrap min-h-[40px]"></div>
+    <div id="controls" class="px-4 py-2 bg-base-100 border-b border-base-200 hidden flex items-center gap-2"></div>
+    <div class="p-4 max-w-[1480px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,720px)] gap-4 items-start">
+      <div id="codePanel" class="w-full min-w-0 space-y-2">
+        <div class="flex items-center justify-between px-1 text-xs opacity-75">
+          <span id="codeSource" class="font-mono font-semibold">JavaScript</span>
+          <button id="copyCode" type="button" class="btn btn-xs btn-ghost">Copy</button>
+        </div>
+        <div id="codeBlock" class="mockup-code w-full max-h-[752px] overflow-auto text-xs"></div>
+      </div>
+      <div id="chartCard" class="card bg-base-100 shadow border border-base-200 w-full max-w-[720px] mx-auto">
+        <div class="card-body p-4 flex items-center justify-center">
+          <sithaso-web-chart id="chart"></sithaso-web-chart>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="scripts/prism.js" data-manual></script>
+  <script src="scripts/sithasowebchart.min.js"></script>
+  <script src="scripts/manifest.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

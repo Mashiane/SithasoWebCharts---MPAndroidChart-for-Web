@@ -1,0 +1,9 @@
+.mockup-code pre[class*="language-"],
+.mockup-code code[class*="language-"] {
+  background: transparent;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  text-shadow: none;
+  overflow: visible;
+}
